@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens */
+:root,
+[data-theme="light"] {
+    color-scheme: light;
+
+    --background: #f5f4f0;
+    --surface: #e5ded2;
+    --text: #292927;
+    --text-secondary: #706f69;
+    --accent: #96836d;
+    --border: #cec9bf;
+    --highlight: #b9b2a7;
+    --accent-strong: #806b55;
 }
 
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #1c1d1b;
+    --surface: #272824;
+    --text: #f1efe9;
+    --text-secondary: #b3b0a7;
+    --accent: #b7a58d;
+    --border: #3b3c37;
+    --highlight: #77766f;
+    --accent-strong: #c1a17d;
+}
+
+/* Tailwind CSS theme mapping */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --color-background: var(--background);
+    --color-surface: var(--surface);
+    --color-foreground: var(--text);
+    --color-text-secondary: var(--text-secondary);
+    --color-accent: var(--accent);
+    --color-border: var(--border);
+    --color-highlight: var(--highlight);
+    --color-accent-strong: var(--accent-strong);
+
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Box sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Document */
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family: var(--font-geist-sans), Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* Form elements */
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+/* Media */
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
 }
