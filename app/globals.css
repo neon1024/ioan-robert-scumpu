@@ -58,7 +58,12 @@ html {
 
 body {
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
     margin: 0;
+    padding: 0;
+    border: 0;
 
     background: var(--background);
     color: var(--text);

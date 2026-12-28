@@ -2,7 +2,9 @@ import Link from "next/link";
 import styled from "styled-components";
 
 export const NavbarContainer = styled.header`
-    position: relative;
+    position: sticky;
+    top: 0;
+
     z-index: 10;
     width: 100%;
 
