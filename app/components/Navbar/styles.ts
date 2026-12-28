@@ -130,6 +130,11 @@ export const ThemeToggleButton = styled.button`
 
     cursor: pointer;
 
+    &:disabled {
+        cursor: wait;
+        pointer-events: none;
+    }
+
     transition:
         background 180ms ease,
         border-color 180ms ease,

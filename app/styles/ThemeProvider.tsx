@@ -1,33 +1,26 @@
 "use client";
 
-import {
-    createContext,
-    useContext,
-    useEffect,
-    useState,
-} from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 import { ThemeProvider as StyledThemeProvider } from "styled-components";
+import { THEMES } from "../constants";
 import theme from "./theme";
 
-type ThemeMode = "light" | "dark";
+type ThemeMode = (typeof THEMES)[keyof typeof THEMES];
 
 interface ThemeContextType {
     mode: ThemeMode;
+    initialized: boolean;
     toggleTheme: () => void;
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(
-    undefined
-);
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function useThemeMode(): ThemeContextType {
     const context = useContext(ThemeContext);
 
     if (!context) {
-        throw new Error(
-            "useThemeMode must be used within ThemeProvider"
-        );
+        throw new Error("useThemeMode must be used within ThemeProvider");
     }
 
     return context;
@@ -38,13 +31,13 @@ export default function ThemeProvider({
 }: {
     children: React.ReactNode;
 }) {
-    const [mode, setMode] = useState<ThemeMode>("light");
+    const [mode, setMode] = useState<ThemeMode>(THEMES.LIGHT);
     const [initialized, setInitialized] = useState(false);
 
     useEffect(() => {
         const savedTheme = localStorage.getItem("theme");
 
-        if (savedTheme === "light" || savedTheme === "dark") {
+        if (savedTheme === THEMES.LIGHT || savedTheme === THEMES.DARK) {
             setMode(savedTheme);
         }
 
@@ -60,15 +53,13 @@ export default function ThemeProvider({
 
     const toggleTheme = () => {
         setMode((current) =>
-            current === "light" ? "dark" : "light"
+            current === THEMES.LIGHT ? THEMES.DARK : THEMES.LIGHT,
         );
     };
 
     return (
-        <ThemeContext.Provider value={{ mode, toggleTheme }}>
-            <StyledThemeProvider theme={theme}>
-                {children}
-            </StyledThemeProvider>
+        <ThemeContext.Provider value={{ mode, initialized, toggleTheme }}>
+            <StyledThemeProvider theme={theme}>{children}</StyledThemeProvider>
         </ThemeContext.Provider>
     );
 }

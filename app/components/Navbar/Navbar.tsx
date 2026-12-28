@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-import { PATHS } from "@/app/constants";
+import { NAME, PATHS, THEMES } from "@/app/constants";
 import { useThemeMode } from "@/app/styles/ThemeProvider";
 
 import {
@@ -19,6 +19,10 @@ import {
     ThemeToggleButton,
 } from "./styles";
 
+import MoonIcon from "./MoonIcon";
+import SunIcon from "./SunIcon";
+import ThemePlaceholder from "./ThemePlaceholder";
+
 const navigationItems = [
     { label: "Home", href: PATHS.HOME },
     { label: "Portfolio", href: PATHS.PORTFOLIO },
@@ -29,13 +33,14 @@ export default function Navbar() {
     const pathname = usePathname();
     const [menuOpen, setMenuOpen] = useState(false);
 
-    const { mode, toggleTheme } = useThemeMode();
+    const { mode, initialized, toggleTheme } = useThemeMode();
 
     return (
         <NavbarContainer>
             <NavbarContent>
                 <Logo href={PATHS.HOME}>
-                    Ioan Robert Scumpu<span>.</span>
+                    {NAME}
+                    <span>.</span>
                 </Logo>
 
                 <NavbarMenuItems>
@@ -54,39 +59,19 @@ export default function Navbar() {
                     <NavbarActions>
                         <ThemeToggleButton
                             type="button"
+                            disabled={!initialized}
                             onClick={toggleTheme}
-                            aria-label={`Switch to ${mode === "light" ? "dark" : "light"} theme`}
-                            title={`Switch to ${mode === "light" ? "dark" : "light"} theme`}
+                            aria-label={`Switch to ${mode === THEMES.LIGHT ? THEMES.DARK : THEMES.LIGHT} theme`}
+                            title={`Switch to ${mode === THEMES.LIGHT ? THEMES.DARK : THEMES.LIGHT} theme`}
                         >
-                            {mode === "light" ? (
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path
-                                        d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="1.6"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
+                            {initialized ? (
+                                mode === THEMES.LIGHT ? (
+                                    <MoonIcon />
+                                ) : (
+                                    <SunIcon />
+                                )
                             ) : (
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle
-                                        cx="12"
-                                        cy="12"
-                                        r="4"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="1.6"
-                                    />
-                                    <path
-                                        d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="1.6"
-                                        strokeLinecap="round"
-                                    />
-                                </svg>
+                                <ThemePlaceholder />
                             )}
                         </ThemeToggleButton>
 
