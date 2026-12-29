@@ -5,12 +5,12 @@ declare module "styled-components" {
         colors: {
             background: string;
             surface: string;
-            text: string;
-            textSecondary: string;
-            accent: string;
+            surfaceSecondary: string;
             border: string;
-            highlight: string;
-            accentStrong: string;
+            textPrimary: string;
+            textSecondary: string;
+            primary: string;
+            accent: string;
         };
     }
 }

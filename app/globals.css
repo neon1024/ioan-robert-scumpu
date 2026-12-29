@@ -5,27 +5,27 @@
 [data-theme="light"] {
     color-scheme: light;
 
-    --background: #f5f4f0;
-    --surface: #e5ded2;
-    --text: #292927;
-    --text-secondary: #706f69;
-    --accent: #96836d;
-    --border: #cec9bf;
-    --highlight: #b9b2a7;
-    --accent-strong: #806b55;
+    --background: #f3f0e9;
+    --surface: #fffefa;
+    --surface-secondary: #e7dfd1;
+    --border: #cec4b4;
+    --text-primary: #29251f;
+    --text-secondary: #71695e;
+    --primary: #80613f;
+    --accent: #c3a16a;
 }
 
 [data-theme="dark"] {
     color-scheme: dark;
 
-    --background: #1c1d1b;
-    --surface: #272824;
-    --text: #f1efe9;
-    --text-secondary: #b3b0a7;
-    --accent: #b7a58d;
-    --border: #3b3c37;
-    --highlight: #77766f;
-    --accent-strong: #c1a17d;
+    --background: #151411;
+    --surface: #24211c;
+    --surface-secondary: #353027;
+    --border: #51483a;
+    --text-primary: #f3efe7;
+    --text-secondary: #b9b0a1;
+    --primary: #c3a16a;
+    --accent: #d6b77e;
 }
 
 /* Tailwind CSS theme mapping */

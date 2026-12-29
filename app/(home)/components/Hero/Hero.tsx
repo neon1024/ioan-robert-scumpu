@@ -1,5 +1,7 @@
 "use client";
 
+import PrimaryButton from "@/app/components/Buttons/PrimaryButton/PrimaryButton";
+import SecondaryButton from "@/app/components/Buttons/SecondaryButton/SecondaryButton";
 import { NAME, PATHS, ROLE } from "@/app/constants";
 import {
     Accent,
@@ -11,9 +13,7 @@ import {
     Eyebrow,
     Heading,
     Location,
-    PrimaryButton,
     ScrollIndicator,
-    SecondaryButton,
     Status,
 } from "./styles";
 
@@ -39,7 +39,7 @@ export default function Hero() {
 
                 <Actions>
                     <PrimaryButton href={PATHS.PORTFOLIO}>
-                        Explore my work <span>↗</span>
+                        Explore my work
                     </PrimaryButton>
 
                     <SecondaryButton href={PATHS.CONTACT}>

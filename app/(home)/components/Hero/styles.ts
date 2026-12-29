@@ -11,6 +11,10 @@ export const Container = styled.section`
     justify-content: center;
     position: relative;
     padding: 64px 0;
+
+    @media (max-width: 900px) {
+        padding: 32px 0;
+    }
 `;
 
 export const Content = styled.div`
@@ -25,25 +29,32 @@ export const Eyebrow = styled.div`
     font-size: 12px;
     letter-spacing: 2px;
     font-weight: 600;
-    margin-bottom: 32px;
+    margin-bottom: 48px;
+
+    @media (max-width: 900px) {
+        margin-bottom: 32px;
+    }
 `;
 
 export const Status = styled.span`
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #84947b;
+    background: ${({ theme }) => theme.colors.accent};
 `;
 
 export const Heading = styled.h1`
+    /* due to some fonts, the first character may have a space before it */
+    text-indent: -8px;
     font-size: clamp(52px, 8vw, 104px);
     font-weight: 500;
     line-height: 1.05;
     letter-spacing: -5px;
-    color: ${({ theme }) => theme.colors.text};
+    color: ${({ theme }) => theme.colors.textPrimary};
 
     @media (max-width: 600px) {
         letter-spacing: -2px;
+        text-indent: -4px;
     }
 `;
 
@@ -71,45 +82,8 @@ export const Actions = styled.div`
     }
 `;
 
-export const PrimaryButton = styled(Link)`
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    padding: 16px 24px;
-    background: ${({ theme }) => theme.colors.text};
-    color: ${({ theme }) => theme.colors.background};
-    text-decoration: none;
-    font-size: 14px;
-    transition: opacity 0.2s ease;
-
-    &:hover {
-        opacity: 0.8;
-    }
-`;
-
-export const SecondaryButton = styled(Link)`
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    padding: 16px 24px;
-    border: 1px solid ${({ theme }) => theme.colors.border};
-    color: ${({ theme }) => theme.colors.text};
-    text-decoration: none;
-    font-size: 14px;
-    transition: background 0.2s ease;
-
-    &:hover {
-        background: ${({ theme }) => theme.colors.surface};
-    }
-`;
-
 export const Bottom = styled.div`
-    position: absolute;
-    bottom: 32px;
-    left: 0;
-    right: 0;
+    padding: 32px 0 0 0;
     display: flex;
     justify-content: space-between;
 

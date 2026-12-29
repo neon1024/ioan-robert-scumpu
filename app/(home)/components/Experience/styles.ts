@@ -6,6 +6,10 @@ export const Container = styled.section`
     margin-inline: auto;
     padding: 64px 0;
     border-top: 1px solid ${({ theme }) => theme.colors.border};
+
+    @media (max-width: 900px) {
+        padding: 32px 0;
+    }
 `;
 
 export const Label = styled.span`
@@ -19,7 +23,11 @@ export const Heading = styled.h2`
     font-weight: 500;
     letter-spacing: -2px;
     margin: 40px 0 64px;
-    color: ${({ theme }) => theme.colors.text};
+    color: ${({ theme }) => theme.colors.textPrimary};
+
+    @media (max-width: 900px) {
+        margin: 32px 0 48px;
+    }
 `;
 
 export const Accent = styled.span`
@@ -36,7 +44,7 @@ export const SectionLabel = styled.h3`
 
 export const Timeline = styled.div`
     border-top: 1px solid ${({ theme }) => theme.colors.border};
-    margin-bottom: 64px;
+    margin-bottom: 48px;
 `;
 
 export const Entry = styled.article`
@@ -66,7 +74,7 @@ export const Details = styled.div`
 export const Title = styled.h4`
     font-size: 20px;
     font-weight: 500;
-    color: ${({ theme }) => theme.colors.text};
+    color: ${({ theme }) => theme.colors.textPrimary};
 `;
 
 export const Organization = styled.p`
@@ -89,7 +97,7 @@ export const MoreLink = styled(Link)`
     width: fit-content;
     padding-bottom: 8px;
     border-bottom: 1px solid ${({ theme }) => theme.colors.border};
-    color: ${({ theme }) => theme.colors.text};
+    color: ${({ theme }) => theme.colors.textPrimary};
     font-size: 14px;
     text-decoration: none;
 

@@ -31,7 +31,7 @@ export const Logo = styled(Link)`
     display: inline-flex;
     align-items: baseline;
 
-    color: ${({ theme }) => theme.colors.text};
+    color: ${({ theme }) => theme.colors.textPrimary};
     font-size: 19px;
     font-weight: 600;
     letter-spacing: -0.8px;
@@ -39,7 +39,7 @@ export const Logo = styled(Link)`
     white-space: nowrap;
 
     span {
-        color: ${({ theme }) => theme.colors.accentStrong};
+        color: ${({ theme }) => theme.colors.accent};
     }
 
     transition: opacity 180ms ease;
@@ -77,7 +77,7 @@ export const NavLink = styled(Link)<{ $active?: boolean }>`
     padding: 8px 0;
 
     color: ${({ theme, $active }) =>
-        $active ? theme.colors.text : theme.colors.textSecondary};
+        $active ? theme.colors.textPrimary : theme.colors.textSecondary};
 
     font-size: 13px;
     font-weight: ${({ $active }) => ($active ? 500 : 400)};
@@ -95,12 +95,12 @@ export const NavLink = styled(Link)<{ $active?: boolean }>`
         width: ${({ $active }) => ($active ? "100%" : "0")};
         height: 1px;
 
-        background: ${({ theme }) => theme.colors.accentStrong};
+        background: ${({ theme }) => theme.colors.accent};
         transition: width 180ms ease;
     }
 
     &:hover {
-        color: ${({ theme }) => theme.colors.text};
+        color: ${({ theme }) => theme.colors.textPrimary};
     }
 
     &:hover::after {
@@ -126,7 +126,7 @@ export const ThemeToggleButton = styled.button`
     padding: 0;
 
     background: transparent;
-    color: ${({ theme }) => theme.colors.text};
+    color: ${({ theme }) => theme.colors.textPrimary};
     border: 1px solid ${({ theme }) => theme.colors.border};
     border-radius: 50%;
 
@@ -152,7 +152,7 @@ export const ThemeToggleButton = styled.button`
     }
 
     &:focus-visible {
-        outline: 2px solid ${({ theme }) => theme.colors.accentStrong};
+        outline: 2px solid ${({ theme }) => theme.colors.accent};
         outline-offset: 3px;
     }
 `;
@@ -185,7 +185,7 @@ export const MobileMenuButton = styled.button<{ $open: boolean }>`
         width: 16px;
         height: 1.5px;
 
-        background: ${({ theme }) => theme.colors.text};
+        background: ${({ theme }) => theme.colors.textPrimary};
 
         transition:
             transform 180ms ease,
@@ -211,7 +211,7 @@ export const MobileMenuButton = styled.button<{ $open: boolean }>`
     }
 
     &:focus-visible {
-        outline: 2px solid ${({ theme }) => theme.colors.accentStrong};
+        outline: 2px solid ${({ theme }) => theme.colors.accent};
         outline-offset: 3px;
     }
 

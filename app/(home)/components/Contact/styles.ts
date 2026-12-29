@@ -8,8 +8,8 @@ export const Container = styled.section`
     padding: 64px 0;
     border-top: 1px solid ${({ theme }) => theme.colors.border};
 
-    @media (max-width: 768px) {
-        padding: 90px 0;
+    @media (max-width: 900px) {
+        padding: 32px 0;
     }
 `;
 
@@ -22,10 +22,10 @@ export const Label = styled.span`
 
 export const Content = styled.div`
     max-width: 760px;
-    margin-top: 60px;
+    margin-top: 48px;
 
-    @media (max-width: 768px) {
-        margin-top: 40px;
+    @media (max-width: 900px) {
+        margin-top: 32px;
     }
 `;
 
@@ -34,7 +34,7 @@ export const Heading = styled.h2`
     font-weight: 500;
     line-height: 1.1;
     letter-spacing: -2.5px;
-    color: ${({ theme }) => theme.colors.text};
+    color: ${({ theme }) => theme.colors.textPrimary};
 
     span {
         color: ${({ theme }) => theme.colors.accent};
@@ -71,7 +71,7 @@ export const PrimaryButton = styled(Link)`
     justify-content: center;
     gap: 20px;
     padding: 16px 24px;
-    background: ${({ theme }) => theme.colors.text};
+    background: ${({ theme }) => theme.colors.textPrimary};
     color: ${({ theme }) => theme.colors.background};
     text-decoration: none;
     font-size: 14px;
@@ -89,7 +89,7 @@ export const SecondaryButton = styled(Link)`
     gap: 20px;
     padding: 16px 24px;
     border: 1px solid ${({ theme }) => theme.colors.border};
-    color: ${({ theme }) => theme.colors.text};
+    color: ${({ theme }) => theme.colors.textPrimary};
     text-decoration: none;
     font-size: 14px;
     transition: background 0.2s ease;

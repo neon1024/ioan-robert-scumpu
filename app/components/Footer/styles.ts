@@ -41,7 +41,7 @@ export const Identity = styled.div`
 `;
 
 export const Name = styled.span`
-    color: ${({ theme }) => theme.colors.text};
+    color: ${({ theme }) => theme.colors.textPrimary};
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.3px;
@@ -74,12 +74,12 @@ export const SocialLink = styled.a`
     }
 
     &:hover {
-        color: ${({ theme }) => theme.colors.text};
+        color: ${({ theme }) => theme.colors.textPrimary};
         transform: translateY(-2px);
     }
 
     &:focus-visible {
-        outline: 2px solid ${({ theme }) => theme.colors.accentStrong};
+        outline: 2px solid ${({ theme }) => theme.colors.accent};
         outline-offset: 4px;
         border-radius: 3px;
     }

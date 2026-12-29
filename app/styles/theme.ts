@@ -4,12 +4,12 @@ const theme: DefaultTheme = {
     colors: {
         background: "var(--background)",
         surface: "var(--surface)",
-        text: "var(--text)",
-        textSecondary: "var(--text-secondary)",
-        accent: "var(--accent)",
+        surfaceSecondary: "var(--surface-secondary)",
         border: "var(--border)",
-        highlight: "var(--highlight)",
-        accentStrong: "var(--accent-strong)",
+        textPrimary: "var(--text-primary)",
+        textSecondary: "var(--text-secondary)",
+        primary: "var(--primary)",
+        accent: "var(--accent)",
     },
 };
 

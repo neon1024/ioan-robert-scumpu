@@ -6,6 +6,10 @@ export const Container = styled.section`
     margin-inline: auto;
     padding: 64px 0;
     border-top: 1px solid ${({ theme }) => theme.colors.border};
+
+    @media (max-width: 900px) {
+        padding: 32px 0;
+    }
 `;
 
 export const Label = styled.span`
@@ -19,7 +23,11 @@ export const Heading = styled.h2`
     font-weight: 500;
     letter-spacing: -2px;
     margin: 40px 0 60px;
-    color: ${({ theme }) => theme.colors.text};
+    color: ${({ theme }) => theme.colors.textPrimary};
+
+    @media (max-width: 900px) {
+        margin: 32px 0 48px;
+    }
 `;
 
 export const Accent = styled.span`
@@ -64,7 +72,11 @@ export const ProjectName = styled.h3`
     font-size: 25px;
     font-weight: 500;
     margin: 40px 0 16px;
-    color: ${({ theme }) => theme.colors.text};
+    color: ${({ theme }) => theme.colors.textPrimary};
+
+    @media (max-width: 900px) {
+        margin: 32px 0 16px;
+    }
 `;
 
 export const Description = styled.p`
@@ -108,7 +120,7 @@ export const MoreLink = styled(Link)`
     margin-top: 40px;
     padding-bottom: 8px;
     border-bottom: 1px solid ${({ theme }) => theme.colors.border};
-    color: ${({ theme }) => theme.colors.text};
+    color: ${({ theme }) => theme.colors.textPrimary};
     font-size: 14px;
     text-decoration: none;
 
