@@ -2,8 +2,6 @@
 
 import { FormEvent, useState } from "react";
 
-import { ArrowUpRight } from "lucide-react";
-
 import {
     Field,
     FieldGroup,
@@ -16,9 +14,10 @@ import {
     Input,
     Label,
     StatusMessage,
-    SubmitButton,
     TextArea,
-} from "../styles";
+} from "../../styles";
+
+import SubmitButton from "./SubmitButton";
 
 export default function ContactForm() {
     const [status, setStatus] = useState("");
@@ -93,10 +92,7 @@ export default function ContactForm() {
                     />
                 </Field>
 
-                <SubmitButton type="submit">
-                    Send message
-                    <ArrowUpRight size={18} strokeWidth={1.8} />
-                </SubmitButton>
+                <SubmitButton>Send message</SubmitButton>
 
                 {status && (
                     <StatusMessage role="status">{status}</StatusMessage>

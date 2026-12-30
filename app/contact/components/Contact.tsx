@@ -1,6 +1,6 @@
 "use client";
 
-import ContactForm from "./ContactForm";
+import ContactForm from "./ContactForm/ContactForm";
 
 import { SOCIALS } from "@/app/constants";
 import {

@@ -1,16 +1,14 @@
 "use client";
 
-import { PATHS, SOCIALS } from "@/app/constants";
+import PrimaryButton from "@/app/components/Buttons/PrimaryButton/PrimaryButton";
+import { PATHS } from "@/app/constants";
 import {
     Actions,
-    Arrow,
     Container,
     Content,
     Description,
     Heading,
     Label,
-    PrimaryButton,
-    SecondaryButton,
 } from "./styles";
 
 export default function Contact() {
@@ -32,7 +30,7 @@ export default function Contact() {
 
                 <Actions>
                     <PrimaryButton href={PATHS.CONTACT}>
-                        Get in touch <Arrow>↗</Arrow>
+                        Get in touch
                     </PrimaryButton>
                 </Actions>
             </Content>

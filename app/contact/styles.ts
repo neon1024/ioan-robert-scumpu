@@ -9,7 +9,7 @@ export const ContactPageContainer = styled.main`
 export const Container = styled.section`
     width: min(100% - 64px, 1200px);
     margin-inline: auto;
-    padding: 64px 0;
+    padding: 48px 0;
 
     @media (max-width: 768px) {
         width: calc(100% - 40px);
@@ -22,7 +22,7 @@ export const Content = styled.div`
     grid-template-columns: 1fr 1fr;
     gap: 80px;
     align-items: start;
-    margin-top: 32px;
+    margin: 32px 0 32px 0;
 
     @media (max-width: 900px) {
         gap: 48px;
@@ -56,8 +56,8 @@ export const AvailabilityIndicator = styled.span`
     width: 8px;
     height: 8px;
     flex-shrink: 0;
+    background-color: ${({ theme }) => theme.colors.accent};
     border-radius: 50%;
-    background-color: #7d987b;
 `;
 
 export const ContactDetails = styled.div`
@@ -132,7 +132,6 @@ export const SocialLink = styled.a`
 export const FormCard = styled.div`
     background: ${({ theme }) => theme.colors.surface};
     border: 1px solid ${({ theme }) => theme.colors.border};
-    border-radius: 12px;
     padding: 36px;
 
     @media (max-width: 768px) {
@@ -193,7 +192,6 @@ const FormControl = styled.input`
     box-sizing: border-box;
     background: ${({ theme }) => theme.colors.background};
     border: 1px solid ${({ theme }) => theme.colors.border};
-    border-radius: 6px;
     padding: 13px 14px;
     color: ${({ theme }) => theme.colors.textPrimary};
     font-family: inherit;
@@ -223,7 +221,6 @@ export const TextArea = styled.textarea`
     resize: vertical;
     background: ${({ theme }) => theme.colors.background};
     border: 1px solid ${({ theme }) => theme.colors.border};
-    border-radius: 6px;
     padding: 13px 14px;
     color: ${({ theme }) => theme.colors.textPrimary};
     font-family: inherit;
@@ -242,52 +239,6 @@ export const TextArea = styled.textarea`
     &:focus {
         border-color: ${({ theme }) => theme.colors.accent};
         box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.accent}20;
-    }
-`;
-
-export const SubmitButton = styled.button`
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    background: ${({ theme }) => theme.colors.textPrimary};
-    color: ${({ theme }) => theme.colors.background};
-    border: 1px solid ${({ theme }) => theme.colors.textPrimary};
-    border-radius: 6px;
-    padding: 15px 18px;
-    font-family: inherit;
-    font-size: 0.875rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition:
-        background 0.2s ease,
-        border-color 0.2s ease;
-
-    span {
-        font-size: 1rem;
-        transition: transform 0.2s ease;
-    }
-
-    &:hover {
-        background: ${({ theme }) => theme.colors.accent};
-        border-color: ${({ theme }) => theme.colors.accent};
-
-        span {
-            transform: translate(3px, -3px);
-        }
-    }
-
-    &:focus-visible {
-        outline: 2px solid ${({ theme }) => theme.colors.accent};
-        outline-offset: 3px;
-    }
-
-    svg {
-        transition: transform 0.2s ease;
-    }
-
-    &:hover svg {
-        transform: translate(3px, -3px);
     }
 `;
 
