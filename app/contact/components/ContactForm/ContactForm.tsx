@@ -21,14 +21,47 @@ import SubmitButton from "./SubmitButton";
 
 export default function ContactForm() {
     const [status, setStatus] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
-        setStatus(
-            "Email delivery is not configured yet. Please contact me directly using the email address provided.",
-        );
-    }
+        const form = event.currentTarget;
+        const formData = new FormData(form);
+
+        setIsSubmitting(true);
+        setStatus("");
+
+        try {
+            const response = await fetch("/api/send", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    name: formData.get("name"),
+                    email: formData.get("email"),
+                    subject: formData.get("subject"),
+                    message: formData.get("message"),
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setStatus(data.error || "Failed to send your message.");
+                return;
+            }
+
+            setStatus("Your message has been sent successfully.");
+            form.reset();
+        } catch (error) {
+            console.error("Contact form submission failed:", error);
+            setStatus("Something went wrong. Please try again.");
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
 
     return (
         <FormCard>
@@ -92,7 +125,9 @@ export default function ContactForm() {
                     />
                 </Field>
 
-                <SubmitButton>Send message</SubmitButton>
+                <SubmitButton isDisabled={isSubmitting}>
+                    Send message
+                </SubmitButton>
 
                 {status && (
                     <StatusMessage role="status">{status}</StatusMessage>
